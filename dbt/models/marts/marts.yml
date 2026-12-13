@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_creative_funnel_performance
+    description: "Daily creative-level funnel mart connecting Meta Ads video engagement with e-commerce revenue."
+    columns:
+      - name: creative_daily_sk
+        description: "Deterministic SHA-256 surrogate key (event_date + normalized_creative_key)."
+        tests:
+          - unique
+          - not_null
+      - name: event_date
+        description: "Ad delivery and order attribution date (T-1)."
+        tests:
+          - not_null
+      - name: hook_rate_3s_pct
+        description: "Controllable Input Metric: 3-second video views divided by impressions (%)."
+      - name: focus_rate_6s_pct
+        description: "Controllable Input Metric: 6-second video views divided by impressions (%)."
+      - name: net_roas
+        description: "Dependent Output Metric: Net e-commerce revenue divided by ad spend."

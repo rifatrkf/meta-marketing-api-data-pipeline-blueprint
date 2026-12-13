@@ -1,0 +1,30 @@
+name: 'meta_creative_funnel'
+version: '1.0.0'
+config-version: 2
+
+profile: 'meta_creative_funnel'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  meta_creative_funnel:
+    raw:
+      +materialized: view
+      +schema: raw_marketing
+      +tags: ["raw"]
+    staging:
+      +materialized: view
+      +schema: stg_marketing
+      +tags: ["staging"]
+    intermediate:
+      +materialized: ephemeral
+      +schema: int_marketing
+      +tags: ["intermediate"]
+    marts:
+      +materialized: incremental
+      +schema: mart_growth
+      +tags: ["mart"]

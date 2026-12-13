@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw_meta_ads
+    description: "Raw Meta Marketing API Async Report tables loaded from GCS Data Lake."
+    database: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-project-id') }}"
+    schema: "{{ env_var('BIGQUERY_DATASET_RAW', 'raw_marketing') }}"
+    tables:
+      - name: meta_creative_insights
+        description: "Partitioned raw daily Ad/Creative insights exported from Meta Async Report API."
+        loaded_at_field: extracted_at_utc
+        freshness:
+          warn_after: {count: 26, period: hour}
+          error_after: {count: 36, period: hour}
+
+  - name: raw_ecommerce
+    description: "Raw transactional order tables ingested from Shop / E-Commerce API."
+    database: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-project-id') }}"
+    schema: "{{ env_var('BIGQUERY_DATASET_RAW', 'raw_marketing') }}"
+    tables:
+      - name: ecommerce_orders
+        description: "Raw paid and fulfilled e-commerce order line items with UTM parameters."
